@@ -1,0 +1,35 @@
+---
+import { profile } from '@data/profile';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** show section nav (homepage) vs. a back link (resume page) */
+  variant?: 'home' | 'sub';
+}
+const { variant = 'home' } = Astro.props;
+---
+<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+  <div class="container-page flex h-14 items-center justify-between">
+    <a href="/" class="text-sm font-semibold text-ink no-underline hover:text-accent">
+      {profile.name}
+    </a>
+
+    <nav aria-label="Primary" class="flex items-center gap-4 text-sm">
+      {variant === 'home' ? (
+        <>
+          <a href="#experience" class="hidden text-ink-soft no-underline hover:text-accent sm:inline">Experience</a>
+          <a href="#projects" class="hidden text-ink-soft no-underline hover:text-accent sm:inline">Projects</a>
+          <a href="#skills" class="hidden text-ink-soft no-underline hover:text-accent sm:inline">Skills</a>
+          <a href="/resume" class="text-ink-soft no-underline hover:text-accent">Résumé</a>
+        </>
+      ) : (
+        <a href="/" class="text-ink-soft no-underline hover:text-accent">← Home</a>
+      )}
+      {profile.socials.map((s) => (
+        <a href={s.href} target="_blank" rel="noopener noreferrer" class="text-ink-soft hover:text-accent" aria-label={s.label}>
+          <Icon name={s.icon} class="h-5 w-5" />
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

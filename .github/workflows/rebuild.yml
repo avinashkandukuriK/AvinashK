@@ -1,0 +1,21 @@
+# Weekly rebuild so the build-time GitHub repo metadata stays fresh.
+# Triggers a Vercel Deploy Hook. Create the hook in Vercel:
+#   Project Settings → Git → Deploy Hooks → add one (e.g. "weekly refresh")
+# then store its URL as the repo secret VERCEL_DEPLOY_HOOK_URL.
+name: Weekly rebuild
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Vercel deploy hook
+        run: |
+          if [ -z "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL not set — skipping."; exit 0
+          fi
+          curl -fsSL -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"

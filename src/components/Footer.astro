@@ -1,0 +1,74 @@
+---
+import { profile } from '@data/profile';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-slate-200 py-8">
+  <div class="container-page flex flex-col items-center justify-between gap-3 text-sm text-ink-muted sm:flex-row">
+    <p>© {year} {profile.name}. Built with Astro.</p>
+    <p class="flex items-center gap-4" aria-live="polite">
+      <span><span data-counter="views">—</span> views</span>
+      <span><span data-counter="clicks">—</span> clicks</span>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Public counter client rules:
+  //  - count a VIEW once per session (sessionStorage flag)
+  //  - batch/throttle CLICKS; flush on page-leave via sendBeacon
+  //  - endpoint is rate-limited server-side
+  const ENDPOINT = '/api/counter';
+
+  function render(data: { views: number | null; clicks: number | null }) {
+    document.querySelectorAll('[data-counter="views"]').forEach((el) => {
+      if (typeof data.views === 'number') el.textContent = data.views.toLocaleString();
+    });
+    document.querySelectorAll('[data-counter="clicks"]').forEach((el) => {
+      if (typeof data.clicks === 'number') el.textContent = data.clicks.toLocaleString();
+    });
+  }
+
+  async function countView() {
+    const KEY = 'pf_viewed';
+    const kind = sessionStorage.getItem(KEY) ? null : 'view';
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: kind ? 'POST' : 'GET',
+        headers: { 'content-type': 'application/json' },
+        body: kind ? JSON.stringify({ kind }) : undefined,
+      });
+      if (res.ok) {
+        sessionStorage.setItem(KEY, '1');
+        render(await res.json());
+      }
+    } catch { /* offline / not configured — leave placeholders */ }
+  }
+
+  // Batch clicks and flush periodically + on page-leave.
+  let pending = 0;
+  document.addEventListener('click', () => { pending += 1; }, { passive: true });
+
+  function flushClicks(useBeacon = false) {
+    if (pending <= 0) return;
+    const payload = JSON.stringify({ kind: 'click', clicks: pending });
+    pending = 0;
+    if (useBeacon && 'sendBeacon' in navigator) {
+      navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: payload,
+        keepalive: true,
+      }).then((r) => r.ok && r.json()).then((d) => d && render(d)).catch(() => {});
+    }
+  }
+
+  setInterval(() => flushClicks(false), 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushClicks(true);
+  });
+  window.addEventListener('pagehide', () => flushClicks(true));
+
+  countView();
+</script>

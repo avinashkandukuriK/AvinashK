@@ -1,0 +1,78 @@
+---
+import { getFeaturedRepos } from '@lib/github';
+import { caseStudies } from '@data/projects';
+import { profile } from '@data/profile';
+import Icon from './Icon.astro';
+
+// Fetched at build time -> static HTML.
+const repos = await getFeaturedRepos();
+---
+<section id="projects" class="container-page scroll-mt-16 border-t border-slate-200 py-14">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 class="text-2xl font-bold text-ink sm:text-3xl">Open-source frameworks</h2>
+    <a
+      href={`https://github.com/${profile.githubHandle}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-sm no-underline hover:text-accent-dark"
+    >
+      All repos on GitHub →
+    </a>
+  </div>
+  <p class="mt-2 text-ink-muted">
+    A curated set of automation frameworks. Employer work (GM, Meijer, banks) is proprietary — see Experience.
+  </p>
+
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+    {repos.map((repo) => (
+      <li class="group rounded-xl border border-slate-200 p-5 transition hover:border-accent hover:shadow-sm">
+        <div class="flex items-start justify-between gap-3">
+          <a
+            href={repo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-base font-semibold text-ink no-underline group-hover:text-accent-dark"
+          >
+            {repo.name}
+          </a>
+          <Icon name="external" class="h-4 w-4 shrink-0 text-ink-muted" />
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">{repo.description}</p>
+        <div class="mt-4 flex items-center gap-4 text-xs text-ink-muted">
+          {repo.language && (
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+              {repo.language}
+            </span>
+          )}
+          {repo.stars > 0 && <span>★ {repo.stars}</span>}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  {caseStudies.length > 0 && (
+    <div class="mt-12">
+      <h3 class="text-xl font-semibold text-ink">Case studies</h3>
+      <p class="mt-1 text-sm text-ink-muted">NDA-safe: architecture and impact only.</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {caseStudies.map((cs) => (
+          <li class="rounded-xl border border-slate-200 p-5">
+            <h4 class="text-base font-semibold text-ink">{cs.title}</h4>
+            <p class="text-xs font-medium uppercase tracking-wide text-accent">{cs.employer}</p>
+            <dl class="mt-3 space-y-2 text-sm text-ink-soft">
+              <div><dt class="inline font-medium text-ink">Problem: </dt><dd class="inline">{cs.problem}</dd></div>
+              <div><dt class="inline font-medium text-ink">Approach: </dt><dd class="inline">{cs.approach}</dd></div>
+              <div><dt class="inline font-medium text-ink">Impact: </dt><dd class="inline">{cs.impact}</dd></div>
+            </dl>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {cs.tech.map((t) => (
+                <li class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-ink-soft">{t}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
