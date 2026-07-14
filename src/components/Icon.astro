@@ -1,7 +1,7 @@
 ---
 // Minimal inline SVG icon set (no icon library — keeps JS at zero).
 interface Props {
-  name: 'linkedin' | 'github' | 'email' | 'copy' | 'download' | 'phone' | 'external';
+  name: 'linkedin' | 'github' | 'email' | 'copy' | 'download' | 'phone' | 'external' | 'check' | 'spark';
   class?: string;
 }
 const { name, class: className = 'h-5 w-5' } = Astro.props;
@@ -39,5 +39,16 @@ const { name, class: className = 'h-5 w-5' } = Astro.props;
 {name === 'external' && (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+  </svg>
+)}
+{name === 'check' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20 6 9 17l-5-5"/>
+  </svg>
+)}
+{name === 'spark' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+    <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>
   </svg>
 )}

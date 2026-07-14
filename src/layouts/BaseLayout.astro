@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '@data/profile';
-import { personJsonLd } from '@lib/seo';
+import { personJsonLd, websiteJsonLd } from '@lib/seo';
 import Analytics from '@vercel/analytics/astro';
 
 interface Props {
@@ -23,7 +23,7 @@ const {
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonical = siteUrl + path;
 const ogImage = siteUrl + '/og.png';
-const jsonLd = withPersonSchema ? personJsonLd(siteUrl || canonical) : null;
+const jsonLd = withPersonSchema ? [personJsonLd(siteUrl || canonical), websiteJsonLd(siteUrl || canonical)] : null;
 ---
 <!doctype html>
 <html lang="en">
@@ -34,8 +34,11 @@ const jsonLd = withPersonSchema ? personJsonLd(siteUrl || canonical) : null;
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#07090f" />
+    <meta name="keywords" content="Avinash K, AI QA Automation Engineer, SDET, Playwright TypeScript, GenAI QA, LLM testing, Selenium, Appium, Cypress, REST Assured, Austin QA automation" />
     <link rel="canonical" href={canonical} />
     <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -43,6 +46,7 @@ const jsonLd = withPersonSchema ? personJsonLd(siteUrl || canonical) : null;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={`${profile.name} Portfolio`} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />

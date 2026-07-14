@@ -2,7 +2,10 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Header from '@components/Header.astro';
 import Hero from '@components/Hero.astro';
+import HiringSignals from '@components/HiringSignals.astro';
+import Marquee from '@components/Marquee.astro';
 import Experience from '@components/Experience.astro';
+import Strengths from '@components/Strengths.astro';
 import Projects from '@components/Projects.astro';
 import Skills from '@components/Skills.astro';
 import Contact from '@components/Contact.astro';
@@ -16,6 +19,9 @@ const description = profile.tagline;
   <Header variant="home" />
   <main id="main">
     <Hero />
+    <Marquee />
+    <HiringSignals />
+    <Strengths />
     <Experience />
     <Projects />
     <Skills />

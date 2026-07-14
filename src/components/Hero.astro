@@ -1,55 +1,94 @@
 ---
 import { profile } from '@data/profile';
+import { credibility, metrics } from '@data/strengths';
 import Icon from './Icon.astro';
 ---
-<section class="container-page pt-14 pb-10 sm:pt-20 sm:pb-14">
-  <div class="grid items-center gap-8 sm:grid-cols-[1fr_auto]">
-    <div>
-      <p class="mb-3 text-sm font-medium uppercase tracking-wide text-accent">
-        {profile.title}
-      </p>
-      <h1 class="text-3xl font-bold leading-tight text-ink sm:text-5xl">
+<section class="relative overflow-hidden border-b border-line">
+  <div class="container-page grid min-h-[calc(100vh-4rem)] gap-10 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:py-20">
+    <div class="reveal">
+      <div class="flex flex-wrap gap-2">
+        <span class="inline-flex items-center gap-2 rounded-md border border-signal/30 bg-signal/10 px-3 py-1 text-xs font-bold uppercase text-signal">
+          <span class="status-dot" aria-hidden="true"></span>
+          {profile.availability.label}
+        </span>
+        <span class="rounded-md border border-signal-cool/30 bg-signal-cool/10 px-3 py-1 text-xs font-bold uppercase text-signal-cool">Playwright TS</span>
+        <span class="rounded-md border border-signal-violet/30 bg-signal-violet/10 px-3 py-1 text-xs font-bold uppercase text-signal-violet">Senior SDET</span>
+      </div>
+
+      <h1 class="mt-8 max-w-3xl text-5xl font-black leading-[0.95] text-ink sm:text-7xl">
         {profile.name}
       </h1>
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
+      <p class="mt-5 max-w-2xl text-lg font-semibold text-ink">
+        {profile.title}
+      </p>
+      <p class="mt-5 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
         {profile.tagline}
       </p>
-      <p class="mt-3 text-sm text-ink-muted">{profile.headline}</p>
-      <p class="mt-1 text-sm text-ink-muted">{profile.location}</p>
+      <p class="mt-3 max-w-2xl text-sm font-semibold text-signal">{profile.availability.detail}</p>
 
-      <div class="mt-7 flex flex-wrap items-center gap-3">
-        <a
-          href="/resume"
-          class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white no-underline transition hover:bg-accent-dark"
-        >
-          View résumé
-        </a>
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {metrics.map((metric) => (
+          <div class="rounded-lg border border-line bg-white/[0.055] p-4 shadow-xl shadow-black/20">
+            <p class={`text-2xl font-black ${metric.tone}`}>{metric.value}</p>
+            <p class="mt-1 text-xs font-semibold uppercase text-ink-muted">{metric.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
         <a
           href="#contact"
-          class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-ink no-underline transition hover:border-accent hover:text-accent"
+          class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-bold text-white no-underline shadow-xl shadow-accent/25 transition hover:bg-accent-dark"
         >
-          Get in touch
+          Let's Talk
         </a>
-        {profile.socials.map((s) => (
-          <a
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={s.label}
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 text-ink-soft transition hover:border-accent hover:text-accent"
-          >
-            <Icon name={s.icon} class="h-5 w-5" />
-          </a>
-        ))}
+        <a
+          href="/resume"
+          class="inline-flex items-center gap-2 rounded-lg border border-line bg-white/[0.04] px-5 py-3 text-sm font-bold text-ink no-underline transition hover:border-accent/50 hover:text-accent"
+        >
+          <Icon name="download" class="h-4 w-4" />
+          Download Resume
+        </a>
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 rounded-lg border border-line bg-white/[0.04] px-5 py-3 text-sm font-bold text-ink no-underline transition hover:border-signal-cool/50 hover:text-signal-cool"
+        >
+          View Portfolio
+        </a>
+      </div>
+
+      <div class="mt-8">
+        <p class="text-xs font-bold uppercase text-ink-muted">Enterprise experience</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {credibility.map((company) => (
+            <li class="rounded-full border border-line bg-black/20 px-3 py-1 text-xs font-semibold text-ink-soft">{company}</li>
+          ))}
+        </ul>
       </div>
     </div>
 
-    <!-- Optional headshot slot — drop /public/headshot.jpg to fill. -->
-    <div
-      class="hidden h-40 w-40 shrink-0 place-items-center rounded-2xl border border-dashed border-slate-300 text-xs text-ink-muted sm:grid"
-      aria-hidden="true"
-    >
-      Photo
+    <div class="relative reveal delay-2">
+      <div class="absolute inset-6 border border-accent/20 bg-accent/5 blur-2xl" aria-hidden="true"></div>
+      <div class="relative overflow-hidden rounded-lg border border-line bg-gradient-to-br from-white/[0.09] to-white/[0.02] p-6 shadow-2xl shadow-black/40 float-panel">
+        <div class="grid aspect-[4/5] place-items-center border border-line bg-black/30">
+          <div class="text-center">
+            <div class="mx-auto grid h-28 w-28 place-items-center rounded-full border border-accent/40 bg-accent/10 text-4xl font-black text-accent">AK</div>
+            <p class="mt-6 text-sm font-bold uppercase text-ink">Austin, TX</p>
+            <p class="mt-2 text-sm text-ink-muted">Senior AI QA Automation</p>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-3">
+          <div class="rounded-lg border border-line bg-black/25 p-4">
+            <p class="text-xs font-bold uppercase text-signal-cool">Current focus</p>
+            <p class="mt-2 text-sm text-ink-soft">GenAI QA, Gemini validation, API automation, scalable regression.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-lg border border-line bg-black/20 p-3 text-xs font-semibold text-ink-soft">Playwright TS</div>
+            <div class="rounded-lg border border-line bg-black/20 p-3 text-xs font-semibold text-ink-soft">Mobile</div>
+            <div class="rounded-lg border border-line bg-black/20 p-3 text-xs font-semibold text-ink-soft">API</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

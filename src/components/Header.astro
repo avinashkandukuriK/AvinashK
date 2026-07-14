@@ -3,30 +3,35 @@ import { profile } from '@data/profile';
 import Icon from './Icon.astro';
 
 interface Props {
-  /** show section nav (homepage) vs. a back link (resume page) */
   variant?: 'home' | 'sub';
 }
 const { variant = 'home' } = Astro.props;
 ---
-<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
-  <div class="container-page flex h-14 items-center justify-between">
-    <a href="/" class="text-sm font-semibold text-ink no-underline hover:text-accent">
-      {profile.name}
+<header class="sticky top-0 z-40 border-b border-line bg-night/85 backdrop-blur-xl">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="/" class="inline-flex items-center gap-3 text-sm font-semibold text-ink no-underline hover:text-accent">
+      <span class="grid h-9 w-9 place-items-center rounded-lg border border-accent/30 bg-accent/10 text-xs font-bold text-accent">AK</span>
+      <span class="hidden sm:inline">{profile.name}</span>
     </a>
 
-    <nav aria-label="Primary" class="flex items-center gap-4 text-sm">
+    <nav aria-label="Primary" class="flex items-center gap-2 text-sm">
       {variant === 'home' ? (
         <>
-          <a href="#experience" class="hidden text-ink-soft no-underline hover:text-accent sm:inline">Experience</a>
-          <a href="#projects" class="hidden text-ink-soft no-underline hover:text-accent sm:inline">Projects</a>
-          <a href="#skills" class="hidden text-ink-soft no-underline hover:text-accent sm:inline">Skills</a>
-          <a href="/resume" class="text-ink-soft no-underline hover:text-accent">Résumé</a>
+          <a href="#strengths" class="hidden rounded-md px-3 py-2 text-ink-soft no-underline hover:bg-white/5 hover:text-ink md:inline">Strengths</a>
+          <a href="#experience" class="hidden rounded-md px-3 py-2 text-ink-soft no-underline hover:bg-white/5 hover:text-ink md:inline">Experience</a>
+          <a href="#projects" class="hidden rounded-md px-3 py-2 text-ink-soft no-underline hover:bg-white/5 hover:text-ink md:inline">Portfolio</a>
+          <a href="#skills" class="hidden rounded-md px-3 py-2 text-ink-soft no-underline hover:bg-white/5 hover:text-ink lg:inline">Skills</a>
+          <a href="#contact" class="hidden rounded-md px-3 py-2 text-ink-soft no-underline hover:bg-white/5 hover:text-ink md:inline">Contact</a>
+          <a href="/resume" class="inline-flex items-center gap-2 rounded-lg bg-accent px-3 py-2 font-semibold text-white no-underline shadow-lg shadow-accent/20 hover:bg-accent-dark">
+            <Icon name="download" class="h-4 w-4" />
+            <span class="hidden sm:inline">Resume</span>
+          </a>
         </>
       ) : (
-        <a href="/" class="text-ink-soft no-underline hover:text-accent">← Home</a>
+        <a href="/" class="rounded-md px-3 py-2 text-ink-soft no-underline hover:bg-white/5 hover:text-ink">Home</a>
       )}
       {profile.socials.map((s) => (
-        <a href={s.href} target="_blank" rel="noopener noreferrer" class="text-ink-soft hover:text-accent" aria-label={s.label}>
+        <a href={s.href} target="_blank" rel="noopener noreferrer" class="hidden h-9 w-9 place-items-center rounded-lg border border-line text-ink-soft no-underline hover:border-accent/50 hover:text-accent sm:grid" aria-label={s.label}>
           <Icon name={s.icon} class="h-5 w-5" />
         </a>
       ))}

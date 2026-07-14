@@ -18,7 +18,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: 'Testing Tools',
-    items: ['Selenium', 'Appium', 'Cypress', 'TOSCA', 'REST Assured', 'Postman'],
+    items: ['Playwright', 'Selenium', 'Appium', 'Cypress', 'TOSCA', 'REST Assured', 'Postman'],
   },
   {
     category: 'Languages',
@@ -27,6 +27,7 @@ export const skills: SkillGroup[] = [
   {
     category: 'Frameworks',
     items: [
+      'Playwright Test',
       'Cucumber (BDD)',
       'SpecFlow',
       'TestNG',
@@ -38,7 +39,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: 'CI/CD & Version Control',
-    items: ['Jenkins', 'GitHub Actions', 'AWS EC2', 'Docker', 'Git'],
+    items: ['GitHub Actions', 'Jenkins', 'AWS EC2', 'Docker', 'Git'],
   },
   {
     category: 'Databases',

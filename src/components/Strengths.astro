@@ -1,0 +1,24 @@
+---
+import { strengths } from '@data/strengths';
+---
+<section id="strengths" class="container-page scroll-mt-16 border-t border-line py-16">
+  <div class="max-w-3xl">
+    <p class="text-xs font-bold uppercase text-accent">What Avinash brings</p>
+    <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Quality engineering that feels modern, measurable, and production-aware.</h2>
+  </div>
+
+  <div class="mt-9 grid gap-4 lg:grid-cols-3">
+    {strengths.map((item) => (
+      <article class="group rounded-lg border border-line bg-white/[0.045] p-5 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-accent/50 hover:bg-white/[0.07]">
+        <p class="text-xs font-bold uppercase text-signal-cool">{item.eyebrow}</p>
+        <h3 class="mt-3 text-xl font-semibold text-ink">{item.title}</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-soft">{item.description}</p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {item.tools.slice(0, 4).map((tool) => (
+            <li class="rounded-full border border-line bg-black/20 px-3 py-1 text-xs font-medium text-ink-soft">{tool}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

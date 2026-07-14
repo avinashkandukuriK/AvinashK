@@ -5,14 +5,22 @@ export default {
     extend: {
       colors: {
         ink: {
-          DEFAULT: '#0f172a', // slate-900
-          soft: '#334155',    // slate-700
-          muted: '#64748b',   // slate-500
+          DEFAULT: '#f8fafc',
+          soft: '#cbd5e1',
+          muted: '#94a3b8',
         },
         accent: {
-          DEFAULT: '#0d9488', // teal-600
-          dark: '#0f766e',    // teal-700
+          DEFAULT: '#ef4444',
+          dark: '#f97316',
         },
+        signal: {
+          DEFAULT: '#22c55e',
+          cool: '#38bdf8',
+          violet: '#a78bfa',
+        },
+        panel: '#111827',
+        night: '#07090f',
+        line: 'rgba(148, 163, 184, 0.18)',
       },
       fontFamily: {
         sans: [

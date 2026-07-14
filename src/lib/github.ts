@@ -8,6 +8,7 @@ import { profile } from '@data/profile';
 import { featuredRepos, type FeaturedRepo } from '@data/projects';
 
 export interface RepoCard {
+  slug: string;
   name: string;
   description: string;
   language: string;
@@ -29,6 +30,7 @@ interface GitHubRepoResponse {
 
 function fallbackCard(repo: FeaturedRepo): RepoCard {
   return {
+    slug: repo.slug,
     name: repo.slug,
     description: repo.fallback.description,
     language: repo.fallback.language,
@@ -53,6 +55,7 @@ async function fetchRepo(repo: FeaturedRepo): Promise<RepoCard> {
     if (!res.ok) return fallbackCard(repo);
     const data = (await res.json()) as GitHubRepoResponse;
     return {
+      slug: repo.slug,
       name: data.name || repo.slug,
       description: data.description || repo.fallback.description,
       language: data.language || repo.fallback.language,

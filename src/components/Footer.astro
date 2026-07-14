@@ -2,7 +2,7 @@
 import { profile } from '@data/profile';
 const year = new Date().getFullYear();
 ---
-<footer class="border-t border-slate-200 py-8">
+<footer class="border-t border-line py-8">
   <div class="container-page flex flex-col items-center justify-between gap-3 text-sm text-ink-muted sm:flex-row">
     <p>© {year} {profile.name}. Built with Astro.</p>
     <p class="flex items-center gap-4" aria-live="polite">
@@ -13,10 +13,6 @@ const year = new Date().getFullYear();
 </footer>
 
 <script>
-  // Public counter client rules:
-  //  - count a VIEW once per session (sessionStorage flag)
-  //  - batch/throttle CLICKS; flush on page-leave via sendBeacon
-  //  - endpoint is rate-limited server-side
   const ENDPOINT = '/api/counter';
 
   function render(data: { views: number | null; clicks: number | null }) {
@@ -41,10 +37,9 @@ const year = new Date().getFullYear();
         sessionStorage.setItem(KEY, '1');
         render(await res.json());
       }
-    } catch { /* offline / not configured — leave placeholders */ }
+    } catch { /* offline or not configured */ }
   }
 
-  // Batch clicks and flush periodically + on page-leave.
   let pending = 0;
   document.addEventListener('click', () => { pending += 1; }, { passive: true });
 

@@ -1,78 +1,169 @@
 ---
 import { getFeaturedRepos } from '@lib/github';
-import { caseStudies } from '@data/projects';
+import { caseStudies, featuredRepos } from '@data/projects';
 import { profile } from '@data/profile';
 import Icon from './Icon.astro';
 
-// Fetched at build time -> static HTML.
 const repos = await getFeaturedRepos();
+const repoProof = new Map(featuredRepos.map((repo) => [repo.slug, repo]));
+const filters = ['All Projects', 'E2E Automation', 'API Testing', 'Performance', 'Mobile', 'AI / Agents'];
 ---
-<section id="projects" class="container-page scroll-mt-16 border-t border-slate-200 py-14">
-  <div class="flex flex-wrap items-baseline justify-between gap-2">
-    <h2 class="text-2xl font-bold text-ink sm:text-3xl">Open-source frameworks</h2>
-    <a
-      href={`https://github.com/${profile.githubHandle}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="text-sm no-underline hover:text-accent-dark"
-    >
-      All repos on GitHub →
-    </a>
+<section id="projects" class="container-page scroll-mt-16 border-t border-line py-16">
+  <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <p class="text-xs font-bold uppercase text-accent">Real results</p>
+      <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Case Studies</h2>
+      <p class="mt-3 max-w-2xl text-ink-soft">
+        Recruiter-ready proof from private employer work. The details stay NDA-safe: problem, approach, impact, and stack.
+      </p>
+    </div>
+    <span class="w-fit rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-bold text-ink-muted">
+      {caseStudies.length} / {caseStudies.length}
+    </span>
   </div>
-  <p class="mt-2 text-ink-muted">
-    A curated set of automation frameworks. Employer work (GM, Meijer, banks) is proprietary — see Experience.
-  </p>
 
-  <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-    {repos.map((repo) => (
-      <li class="group rounded-xl border border-slate-200 p-5 transition hover:border-accent hover:shadow-sm">
-        <div class="flex items-start justify-between gap-3">
-          <a
-            href={repo.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-base font-semibold text-ink no-underline group-hover:text-accent-dark"
-          >
-            {repo.name}
-          </a>
-          <Icon name="external" class="h-4 w-4 shrink-0 text-ink-muted" />
-        </div>
-        <p class="mt-2 text-sm leading-relaxed text-ink-soft">{repo.description}</p>
-        <div class="mt-4 flex items-center gap-4 text-xs text-ink-muted">
-          {repo.language && (
-            <span class="inline-flex items-center gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true"></span>
-              {repo.language}
-            </span>
-          )}
-          {repo.stars > 0 && <span>★ {repo.stars}</span>}
+  <ul class="mt-10 grid gap-4 lg:grid-cols-2">
+    {caseStudies.map((cs) => (
+      <li class="group relative overflow-hidden rounded-lg border border-line bg-white/[0.045] p-6 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-accent/50 hover:bg-white/[0.07]">
+        <div class="absolute right-5 top-5 text-5xl font-black text-white/[0.04]" aria-hidden="true">{cs.metric}</div>
+        <div class="relative">
+          <p class="text-xs font-bold uppercase text-accent">{cs.employer}</p>
+          <h3 class="mt-3 max-w-xl text-xl font-semibold text-ink">{cs.title}</h3>
+          <dl class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {cs.stats.map((stat) => (
+              <div class="rounded-lg border border-line bg-black/20 p-3">
+                <dt class="text-[11px] font-bold uppercase text-ink-muted">{stat.label}</dt>
+                <dd class="mt-1 text-sm font-bold text-ink">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-5 text-sm font-semibold leading-7 text-ink-soft">{cs.impact}</p>
+          <details class="group/details mt-4">
+            <summary class="w-fit cursor-pointer list-none rounded-full border border-line bg-black/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink-muted transition hover:border-accent/50 hover:text-accent">
+              <span class="group-open/details:hidden">Problem & approach</span>
+              <span class="hidden group-open/details:inline">Hide detail</span>
+            </summary>
+            <dl class="mt-4 space-y-3 text-sm leading-7 text-ink-soft">
+              <div><dt class="inline font-bold text-ink">Problem: </dt><dd class="inline">{cs.problem}</dd></div>
+              <div><dt class="inline font-bold text-ink">Approach: </dt><dd class="inline">{cs.approach}</dd></div>
+            </dl>
+          </details>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {cs.tech.slice(0, 5).map((tool) => (
+              <li class="rounded-full border border-line bg-black/20 px-3 py-1 text-xs font-medium text-ink-soft">{tool}</li>
+            ))}
+          </ul>
         </div>
       </li>
     ))}
   </ul>
 
-  {caseStudies.length > 0 && (
-    <div class="mt-12">
-      <h3 class="text-xl font-semibold text-ink">Case studies</h3>
-      <p class="mt-1 text-sm text-ink-muted">NDA-safe: architecture and impact only.</p>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-        {caseStudies.map((cs) => (
-          <li class="rounded-xl border border-slate-200 p-5">
-            <h4 class="text-base font-semibold text-ink">{cs.title}</h4>
-            <p class="text-xs font-medium uppercase tracking-wide text-accent">{cs.employer}</p>
-            <dl class="mt-3 space-y-2 text-sm text-ink-soft">
-              <div><dt class="inline font-medium text-ink">Problem: </dt><dd class="inline">{cs.problem}</dd></div>
-              <div><dt class="inline font-medium text-ink">Approach: </dt><dd class="inline">{cs.approach}</dd></div>
-              <div><dt class="inline font-medium text-ink">Impact: </dt><dd class="inline">{cs.impact}</dd></div>
-            </dl>
-            <ul class="mt-3 flex flex-wrap gap-2">
-              {cs.tech.map((t) => (
-                <li class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-ink-soft">{t}</li>
-              ))}
-            </ul>
-          </li>
+  <div class="mt-16 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <p class="text-xs font-bold uppercase text-accent">Portfolio</p>
+      <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Open-source automation frameworks</h2>
+      <p class="mt-3 max-w-2xl text-ink-soft">
+        Public GitHub repos that back up the resume story with inspectable framework code and tooling variety.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2" aria-label="Portfolio categories" data-project-filters>
+        {filters.map((filter, index) => (
+          <button
+            type="button"
+            data-project-filter={filter}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class={`rounded-full border px-3 py-1 text-xs font-bold transition hover:border-accent/50 hover:text-accent ${index === 0 ? 'border-accent/40 bg-accent/10 text-accent' : 'border-line bg-black/20 text-ink-muted'}`}
+          >
+            {filter}
+          </button>
         ))}
-      </ul>
+      </div>
     </div>
-  )}
+    <a
+      href={`https://github.com/${profile.githubHandle}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex w-fit items-center gap-2 rounded-lg border border-line bg-white/[0.04] px-4 py-2.5 text-sm font-bold text-ink no-underline hover:border-accent/50 hover:text-accent"
+    >
+      View More on GitHub
+      <Icon name="external" class="h-4 w-4" />
+    </a>
+  </div>
+
+  <ul class="mt-10 grid gap-4 lg:grid-cols-2">
+    {repos.slice(0, 4).map((repo) => {
+      const proof = repoProof.get(repo.slug);
+      return (
+        <li data-project-card data-project-category={proof?.filter ?? 'All Projects'} class="group rounded-lg border border-line bg-white/[0.045] p-6 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-signal-cool/50 hover:bg-white/[0.07]">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase text-signal-cool">{proof?.category ?? repo.language}</p>
+              {proof?.filter && (
+                <p class="mt-1 w-fit rounded-full border border-line bg-black/20 px-2 py-0.5 text-[11px] font-bold text-ink-muted">{proof.filter}</p>
+              )}
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-2 block text-xl font-semibold text-ink no-underline group-hover:text-signal-cool"
+              >
+                {repo.name}
+              </a>
+            </div>
+            <Icon name="external" class="h-4 w-4 shrink-0 text-ink-muted" />
+          </div>
+          <p class="mt-4 text-sm leading-7 text-ink-soft">{proof?.outcome ?? 'Shows practical automation framework experience.'}</p>
+          <details class="group/details mt-4">
+            <summary class="w-fit cursor-pointer list-none rounded-full border border-line bg-black/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink-muted transition hover:border-signal-cool/50 hover:text-signal-cool">
+              <span class="group-open/details:hidden">Technical note</span>
+              <span class="hidden group-open/details:inline">Hide note</span>
+            </summary>
+            <p class="mt-3 rounded-lg border border-line bg-black/20 p-3 text-sm leading-7 text-ink-soft">
+              {proof?.proof ?? repo.description}
+            </p>
+          </details>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {(proof?.stack ?? [repo.language, ...repo.topics]).filter(Boolean).slice(0, 6).map((tool) => (
+              <li class="rounded-full border border-line bg-black/20 px-3 py-1 text-xs font-medium text-ink-soft">{tool}</li>
+            ))}
+          </ul>
+          <div class="mt-6 flex items-center justify-between gap-3 text-xs font-semibold text-ink-muted">
+            <span>{repo.language}</span>
+            {repo.stars > 0 && <span>{repo.stars} stars</span>}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
 </section>
+
+<script>
+  const filterRoot = document.querySelector('[data-project-filters]');
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-project-filter]'));
+  const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+
+  const activeClasses = ['border-accent/40', 'bg-accent/10', 'text-accent'];
+  const inactiveClasses = ['border-line', 'bg-black/20', 'text-ink-muted'];
+
+  filterRoot?.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const button = target?.closest<HTMLButtonElement>('[data-project-filter]');
+    if (!button) return;
+
+    const filter = button.dataset.projectFilter || 'All Projects';
+    filterButtons.forEach((item) => {
+      const selected = item === button;
+      item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      item.classList.toggle(activeClasses[0], selected);
+      item.classList.toggle(activeClasses[1], selected);
+      item.classList.toggle(activeClasses[2], selected);
+      item.classList.toggle(inactiveClasses[0], !selected);
+      item.classList.toggle(inactiveClasses[1], !selected);
+      item.classList.toggle(inactiveClasses[2], !selected);
+    });
+
+    projectCards.forEach((card) => {
+      const visible = filter === 'All Projects' || card.dataset.projectCategory === filter;
+      card.hidden = !visible;
+    });
+  });
+</script>

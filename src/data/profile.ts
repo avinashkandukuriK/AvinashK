@@ -1,13 +1,18 @@
 // Single source of truth: identity, positioning, links.
-// Edit content HERE — never hardcode in components.
+// Edit content here instead of hardcoding profile copy in components.
 
 export interface SocialLink {
   label: string;
   href: string;
-  /** icon key resolved in components/Icon.astro */
-  icon: 'linkedin' | 'github' | 'email';
-  /** show in initial static HTML (public) or only after contact reveal */
+  icon: 'linkedin' | 'github' | 'email' | 'external';
   public: boolean;
+}
+
+export interface SocialPlaceholder {
+  label: string;
+  status: string;
+  note: string;
+  icon: 'external' | 'github' | 'linkedin';
 }
 
 export const profile = {
@@ -15,12 +20,15 @@ export const profile = {
   title: 'AI QA Automation Engineer / SDET',
   tagline:
     '~10 years building AI-native test automation across web, mobile, API, and LLM-powered platforms. Specialized in GenAI-powered QA.',
-  // Longer positioning line reused from the GitHub profile README.
   headline:
     'Senior SDET · Java Automation Engineer · AI Testing & Automation Framework Specialist',
   location: 'Austin, TX',
+  availability: {
+    label: 'Open to new projects',
+    detail:
+      'Senior SDET, AI QA, Playwright TypeScript frameworks, and automation leadership.',
+  },
 
-  // Public profiles — safe to show as visible icons in static HTML.
   socials: [
     {
       label: 'LinkedIn',
@@ -36,8 +44,27 @@ export const profile = {
     },
   ] satisfies SocialLink[],
 
-  // Sensitive — assembled/obfuscated in JS, revealed on click only.
-  // Kept OUT of initial static HTML so scrapers can't harvest them.
+  socialPlaceholders: [
+    {
+      label: 'Technical blog',
+      status: 'Coming soon',
+      note: 'Future home for Playwright TS, GenAI QA, and LLM testing writeups.',
+      icon: 'external',
+    },
+    {
+      label: 'Playwright TS repo',
+      status: 'Next proof asset',
+      note: 'Reserved for a public framework repo once it is ready to feature.',
+      icon: 'github',
+    },
+    {
+      label: 'LinkedIn articles',
+      status: 'Planned',
+      note: 'Can showcase thought leadership around AI-native QA and accessibility.',
+      icon: 'linkedin',
+    },
+  ] satisfies SocialPlaceholder[],
+
   contact: {
     email: 'kavinash2582@gmail.com',
     phone: '629-777-6208',

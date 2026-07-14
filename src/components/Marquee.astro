@@ -1,0 +1,19 @@
+---
+import { marqueeItems } from '@data/insights';
+
+const items = [...marqueeItems, ...marqueeItems];
+---
+<section aria-label="Capability ticker" class="border-y border-line bg-black/20">
+  <div class="container-page py-4">
+    <div class="flex items-center gap-4 overflow-hidden">
+      <div class="shrink-0 rounded-full border border-signal/30 bg-signal/10 px-3 py-1 text-xs font-bold uppercase text-signal">
+        Focus areas
+      </div>
+      <div class="marquee-track flex min-w-0 flex-1 gap-3">
+        {items.map((item) => (
+          <span class="shrink-0 rounded-full border border-line bg-white/[0.045] px-4 py-2 text-sm font-semibold text-ink-soft">{item}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

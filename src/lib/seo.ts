@@ -17,3 +17,18 @@ export function personJsonLd(siteUrl: string) {
     sameAs: profile.socials.map((s) => s.href),
   };
 }
+
+export function websiteJsonLd(siteUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `${profile.name} Portfolio`,
+    url: siteUrl,
+    description: profile.tagline,
+    inLanguage: 'en-US',
+    author: {
+      '@type': 'Person',
+      name: profile.name,
+    },
+  };
+}
